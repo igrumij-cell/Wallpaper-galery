@@ -4,309 +4,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d0b">
-<title>Wallpaper Gallery — Discover your next wallpaper</title>
+<title>Wallpaper Gallery</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root{
- --bg:#090d0b;--panel:#111814;--panel2:#17211b;
- --green:#77e6a0;--muted:#89978e;--white:#f1f7f2;
- --border:rgba(255,255,255,.08);
+:root {
+  --bg:#080d0b;
+  --panel:#101915;
+  --green:#75e0a1;
+  --muted:#91a49a;
+  --text:#f2f7f3;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
-button,input{font:inherit}
-a{color:inherit;text-decoration:none}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
 header{
- height:76px;padding:0 7%;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--border);
- position:sticky;top:0;background:rgba(9,13,11,.88);
- backdrop-filter:blur(18px);z-index:10
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 7%;
+  border-bottom:1px solid #1d2b24;
+  position:sticky;
+  top:0;
+  background:#080d0bf2;
+  z-index:5;
 }
-.logo{font-family:'Space Grotesk';font-size:21px;font-weight:700}
+.logo{font-size:21px;font-weight:800}
 .logo span{color:var(--green)}
-.nav{display:flex;gap:28px;color:var(--muted);font-size:14px}
-.nav a:hover{color:var(--green)}
-.hero{padding:105px 7% 75px;position:relative;overflow:hidden}
-.hero:after{
- content:"";position:absolute;width:480px;height:480px;
- right:5%;top:-120px;background:rgba(67,205,119,.11);
- filter:blur(110px);border-radius:50%;pointer-events:none
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:24px;
 }
-.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:700}
-h1{font-family:'Space Grotesk';font-size:clamp(43px,7vw,82px);line-height:1.04;letter-spacing:-4px;margin:22px 0}
-h1 span{color:var(--green)}
-.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:510px}
-.search{
- margin-top:28px;width:min(100%,520px);padding:17px 20px;
- border:1px solid var(--border);border-radius:13px;
- background:#131a15;color:white;outline:none
+nav a:hover{color:var(--green)}
+.hero{
+  padding:90px 20px 65px;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#193b2a 0%,transparent 65%);
 }
-.search:focus{border-color:var(--green)}
-.section{padding:30px 7% 75px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
-.section-head h2{font-family:'Space Grotesk';font-size:27px}
+.hero h1{font-size:clamp(38px,6vw,65px);margin:0 0 15px}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:17px}
+.container{max-width:1150px;margin:auto;padding:35px 22px}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+.section-head h2{font-size:25px}
 .count{color:var(--muted);font-size:13px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-.filters button{
- border:1px solid var(--border);background:var(--panel);
- color:#b5c1b8;padding:11px 18px;border-radius:30px;cursor:pointer;
- transition:.2s
-}
-.filters button:hover,.filters button.active{
- background:var(--green);color:#07120b;border-color:var(--green)
-}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:17px;overflow:hidden;transition:.3s
+  background:var(--panel);
+  border:1px solid #22332a;
+  border-radius:16px;
+  overflow:hidden;
 }
-.card:hover{transform:translateY(-6px);border-color:rgba(119,230,160,.4)}
-.thumb{height:220px;position:relative;overflow:hidden;background:#18221b}
-.thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
-.card:hover .thumb img{transform:scale(1.06)}
-.tag{
- position:absolute;top:13px;left:13px;background:rgba(0,0,0,.65);
- padding:7px 11px;border-radius:20px;font-size:11px;
- backdrop-filter:blur(8px)
+.info{padding:20px}
+.info p{color:var(--muted);line-height:1.6}
+.download{
+  display:inline-block;
+  background:var(--green);
+  color:#07120b;
+  text-decoration:none;
+  padding:12px 18px;
+  border-radius:9px;
+  font-weight:bold;
+  margin-top:8px;
 }
-.info{padding:19px}
-.info h3{margin:0;font-size:17px}
-.info p{font-size:12px;color:var(--muted);margin:8px 0 17px}
-.actions{display:flex;gap:9px}
-.actions button,.actions a{
- flex:1;text-align:center;padding:11px 8px;border-radius:9px;
- border:1px solid var(--border);background:var(--panel2);
- color:white;cursor:pointer;font-size:12px
+.download:hover{filter:brightness(1.1)}
+.empty{
+  border:1px dashed #34483b;
+  border-radius:15px;
+  padding:45px 20px;
+  text-align:center;
+  color:var(--muted);
 }
-.actions .download{background:var(--green);color:#07120b;border-color:var(--green);font-weight:700}
-.actions button:hover,.actions a:hover{filter:brightness(1.15)}
-.empty{display:none;color:var(--muted);padding:40px 0;text-align:center}
-footer{padding:35px 7%;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer span{color:var(--green)}
-.modal{
- display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);
- z-index:20;align-items:center;justify-content:center;padding:25px
+footer{
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+  border-top:1px solid #1d2b24;
+  margin-top:50px;
 }
-.modal.open{display:flex}
-.modal-content{max-width:1100px;width:100%;position:relative}
-.modal img{width:100%;max-height:75vh;object-fit:contain;border-radius:12px}
-.close{position:absolute;right:0;top:-42px;background:none;border:0;color:white;font-size:28px;cursor:pointer}
-@media(max-width:850px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){
- header{padding:0 5%}.nav{gap:13px;font-size:12px}
- .hero{padding:75px 6% 45px}
- .section{padding:25px 6% 55px}
- .gallery{grid-template-columns:1fr}
- .thumb{height:230px}
- h1{letter-spacing:-2px}
+@media(max-width:600px){
+  header{padding:18px 5%}
+  nav a{margin-left:10px;font-size:13px}
+  .hero{padding:65px 15px 45px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <a class="logo" href="#">WALLPAPER<span>GALLERY.</span></a>
- <nav class="nav">
-  <a href="#gallery">Explore</a>
-  <a href="#about">About</a>
- </nav>
+  <div class="logo">WALLPAPER<span>GALLERY</span></div>
+  <nav>
+    <a href="#gallery">Galerie</a>
+    <a href="#theme">PS4 Theme</a>
+  </nav>
 </header>
 
 <section class="hero">
- <div class="eyebrow">YOUR WALLPAPER DESTINATION</div>
- <h1>Make your screen<br>feel <span>different.</span></h1>
- <p>Discover beautiful wallpapers for your setup. Explore new worlds, find your style and download your favorites.</p>
- <input id="search" class="search" placeholder="⌕  Search wallpapers...">
+  <h1>Find your <span>wallpaper.</span></h1>
+  <p>Découvre et télécharge tes fonds d'écran préférés.</p>
 </section>
 
-<section class="section" id="gallery">
- <div class="section-head">
-  <h2>Explore collection</h2>
-  <span class="count" id="count">6 wallpapers</span>
- </div>
+<main class="container">
 
- <div class="filters">
-  <button class="active" data-category="all">All wallpapers</button>
-  <button data-category="nature">Nature</button>
-  <button data-category="gaming">Gaming</button>
-  <button data-category="space">Space</button>
-  <button data-category="abstract">Abstract</button>
- </div>
-
- <div class="gallery" id="wallpapers">
-
-  <article class="card" data-category="nature">
-   <div class="thumb">
-    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000" alt="Forest">
-    <span class="tag">NATURE</span>
-   </div>
-   <div class="info">
-    <h3>Deep Forest</h3><p>Nature · High resolution</p>
-    <div class="actions">
-     <button onclick="preview(this)">Preview</button>
-     <a class="download" href="https://images.unsplash.com/photo-1448375240586-882707db888b?w=3840" target="_blank" rel="noopener">Download ↗</a>
+  <section id="gallery">
+    <div class="section-head">
+      <h2>Mes wallpapers</h2>
+      <span class="count">Galerie officielle</span>
     </div>
-   </div>
-  </article>
 
-  <article class="card" data-category="space">
-   <div class="thumb">
-    <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000" alt="Galaxy">
-    <span class="tag">SPACE</span>
-   </div>
-   <div class="info">
-    <h3>Beyond the Stars</h3><p>Space · High resolution</p>
-    <div class="actions">
-     <button onclick="preview(this)">Preview</button>
-     <a class="download" href="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=3840" target="_blank" rel="noopener">Download ↗</a>
+    <div class="empty">
+      <h3>Aucun wallpaper ajouté pour le moment</h3>
+      <p>Les images apparaîtront ici dès que tu les ajouteras au dépôt GitHub.</p>
     </div>
-   </div>
-  </article>
+  </section>
 
-  <article class="card" data-category="nature">
-   <div class="thumb">
-    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000" alt="Lake">
-    <span class="tag">NATURE</span>
-   </div>
-   <div class="info">
-    <h3>Silent Mountains</h3><p>Nature · High resolution</p>
-    <div class="actions">
-     <button onclick="preview(this)">Preview</button>
-     <a class="download" href="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=3840" target="_blank" rel="noopener">Download ↗</a>
+  <section id="theme" style="margin-top:65px">
+    <div class="section-head">
+      <h2>Thème PS4</h2>
+      <span class="count">Projet personnel</span>
     </div>
-   </div>
-  </article>
 
-  <article class="card" data-category="gaming">
-   <div class="thumb">
-    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1000" alt="Gaming setup">
-    <span class="tag">GAMING</span>
-   </div>
-   <div class="info">
-    <h3>Gaming Station</h3><p>Gaming · High resolution</p>
-    <div class="actions">
-     <button onclick="preview(this)">Preview</button>
-     <a class="download" href="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=3840" target="_blank" rel="noopener">Download ↗</a>
-    </div>
-   </div>
-  </article>
+    <article class="card" style="max-width:550px">
+      <div class="info">
+        <h3>🌲 Mystic Forest</h3>
+        <p>Thème personnalisé pour PS4 · Format PKG</p>
+        <a class="download"
+           href="./UP0001-KOMP05564_00-MYSTICTHEME00002-A0000-V0100.pkg"
+           download>
+          Télécharger le PKG ↓
+        </a>
+      </div>
+    </article>
+  </section>
 
-  <article class="card" data-category="abstract">
-   <div class="thumb">
-    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1000" alt="Abstract art">
-    <span class="tag">ABSTRACT</span>
-   </div>
-   <div class="info">
-    <h3>Color Flow</h3><p>Abstract · High resolution</p>
-    <div class="actions">
-     <button onclick="preview(this)">Preview</button>
-     <a class="download" href="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=3840" target="_blank" rel="noopener">Download ↗</a>
-    </div>
-   </div>
-  </article>
+</main>
 
-  <article class="card" data-category="space">
-   <div class="thumb">
-    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000" alt="Earth">
-    <span class="tag">SPACE</span>
-   </div>
-   <div class="info">
-    <h3>Planet Earth</h3><p>Space · High resolution</p>
-    <div class="actions">
-     <button onclick="preview(this)">Preview</button>
-     <a class="download" href="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=3840" target="_blank" rel="noopener">Download ↗</a>
-    </div>
-   </div>
-  </article>
-
-  <article class="card" data-category="nature">
-   <div class="thumb">
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="Landscape">
-    <span class="tag">NATURE</span>
-   </div>
-   <div class="info">
-    <h3>Open Horizons</h3><p>Nature · High resolution</p>
-    <div class="actions">
-     <button onclick="preview(this)">Preview</button>
-     <a class="download" href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=3840" target="_blank" rel="noopener">Download ↗</a>
-    </div>
-   </div>
-  </article>
-
-  <article class="card" data-category="gaming">
-   <div class="thumb">
-    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1000" alt="Gaming">
-    <span class="tag">GAMING</span>
-   </div>
-   <div class="info">
-    <h3>Game On</h3><p>Gaming · High resolution</p>
-    <div class="actions">
-     <button onclick="preview(this)">Preview</button>
-     <a class="download" href="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=3840" target="_blank" rel="noopener">Download ↗</a>
-    </div>
-   </div>
-  </article>
-
- </div>
- <div class="empty" id="empty">No wallpapers found.</div>
-</section>
-
-<footer id="about">
- <div>© 2026 <span>Wallpaper Gallery</span></div>
- <div>Discover · Preview · Download</div>
+<footer>
+  © 2026 Wallpaper Gallery · Tous droits réservés
 </footer>
 
-<div class="modal" id="modal" onclick="closePreview(event)">
- <div class="modal-content">
-  <button class="close" onclick="closePreview(event)">×</button>
-  <img id="modalImage" src="" alt="Wallpaper preview">
- </div>
-</div>
-
-<script>
-const cards=[...document.querySelectorAll('.card')];
-const buttons=[...document.querySelectorAll('.filters button')];
-const search=document.getElementById('search');
-let category='all';
-
-function filter(){
- let visible=0;
- cards.forEach(card=>{
-  const matchesCategory=category==='all'||card.dataset.category===category;
-  const matchesSearch=card.innerText.toLowerCase().includes(search.value.toLowerCase());
-  const show=matchesCategory&&matchesSearch;
-  card.style.display=show?'block':'none';
-  if(show)visible++;
- });
- document.getElementById('count').textContent=visible+' wallpapers';
- document.getElementById('empty').style.display=visible?'none':'block';
-}
-buttons.forEach(button=>{
- button.addEventListener('click',()=>{
-  buttons.forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
-  category=button.dataset.category;
-  filter();
- });
-});
-search.addEventListener('input',filter);
-
-function preview(button){
- const image=button.closest('.card').querySelector('img');
- document.getElementById('modalImage').src=image.src;
- document.getElementById('modal').classList.add('open');
-}
-function closePreview(event){
- if(event.target.id==='modal'||event.target.classList.contains('close')){
-  document.getElementById('modal').classList.remove('open');
- }
-}
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')document.getElementById('modal').classList.remove('open');
-});
-</script>
 </body>
 </html>
